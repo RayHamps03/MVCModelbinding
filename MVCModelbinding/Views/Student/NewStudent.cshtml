@@ -1,3 +1,25 @@
-﻿@{
+﻿@model Student
+@{
 	ViewData["Title"] = "Add Student";
 }
+
+<h2>Add a new student</h2>
+
+<form method="post">
+	<label asp-for="FirstName">First Name</label>
+	<input asp-for="FirstName"/>
+	<span asp-validation-for="FirstName"></span>
+	<br />
+
+	<label asp-for="LastName">Last Name</label>
+	<input asp-for="LastName" />
+	<span asp-validation-for="LastName"></span>
+	<br />
+
+	<label asp-for="DateOfBirth">Date of Birth</label>
+	<input type="date" asp-for="DateOfBirth" />
+	<span asp-validation-for="DateOfBirth"></span>
+	<br />
+
+	<input type="submit" value="Add Student" />
+</form>
