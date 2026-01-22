@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MVCModelbinding.Models;
 
 namespace MVCModelbinding.Controllers;
 
@@ -9,8 +10,26 @@ public class StudentController : Controller
         return View();
     }
 
+    [HttpGet]
     public IActionResult NewStudent()
     {
         return View();
+    }
+
+    [HttpPost]
+    public IActionResult NewStudent(Student s)
+    {
+        if (ModelState.IsValid)
+        {
+            // Add student to database
+
+            // Redirect to student list page
+            return RedirectToAction("Index");
+        }
+
+        // Show web page with error messages
+        return View(s);
+
+        
     }
 }
